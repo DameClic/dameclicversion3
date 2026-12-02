@@ -551,7 +551,7 @@
   <main id="main-content">
 
     <!-- HERO SECTION: QUIÉNES SOMOS (Fondo Claro con Transición Bicolor hacia Bloque 1) -->
-    <section class="relative bg-white pt-14 pb-0 md:pt-20 md:pb-0 px-6 md:px-10 overflow-hidden">
+    <section class="relative bg-white pt-14 pb-0 md:pt-20 md:pb-0 px-6 md:px-10 overflow-x-clip">
       <!-- Elementos decorativos sutiles de fondo claro -->
       <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#bf00d1]/5 blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-[#00a2df]/5 blur-3xl pointer-events-none" aria-hidden="true"></div>
@@ -583,20 +583,20 @@
 
       </div>
 
-      <!-- Zona de Transición Bicolor: El Fondo Azul (#12162a) sube hasta 3/4 del alto de la caja del Mac -->
-      <div class="relative -mx-6 md:-mx-10 mt-6 sm:mt-10 pb-12 md:pb-16">
-        <!-- Fondo Azul (#12162a) que cubre el 75% inferior de la caja de la Mac y conecta con Bloque 1 -->
+      <!-- Zona de Transición Bicolor: El Fondo Azul (#12162a) sube hasta 3/4 del alto del iMac -->
+      <div class="relative -mx-6 md:-mx-10 mt-6 sm:mt-10 pb-14 md:pb-20" data-nosotros-parallax-stage>
+        <!-- Fondo Azul (#12162a) que cubre el 75% inferior y conecta con Bloque 1 -->
         <div class="absolute bottom-0 left-0 right-0 top-[25%] bg-[#12162a]" aria-hidden="true"></div>
 
-        <!-- Caja de la foto del Mac -->
-        <div class="max-w-3xl lg:max-w-4xl mx-auto relative z-10 px-6 md:px-10 flex justify-center">
-          <div class="w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-[#f8fafc]">
-            <img src="./assets/images/hero-nosotros-imac.jpg"
+        <!-- Imagen Transparente del iMac sin caja, flotando sobre la transición bicolor con efecto Parallax -->
+        <div class="nosotros-hero-parallax-stage max-w-3xl lg:max-w-4xl mx-auto relative z-10 px-6 md:px-10 flex justify-center">
+          <div class="nosotros-hero-parallax-layer w-full max-w-[780px]" data-nosotros-parallax-target>
+            <img src="./assets/images/mockup-imac-marketing-digital.png"
                  alt="iMac con elementos 3D de analítica, conversión y marketing digital — Dame Clic"
                  width="1024"
-                 height="918"
+                 height="960"
                  fetchpriority="high"
-                 class="w-full h-auto object-cover block mx-auto select-none pointer-events-none" />
+                 class="nosotros-hero-imac-img w-full h-auto object-contain block mx-auto select-none pointer-events-none" />
           </div>
         </div>
       </div>

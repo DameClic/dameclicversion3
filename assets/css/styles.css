@@ -1563,7 +1563,28 @@ body.curtain-active .navbar-reveal {
   }
 }
 
+/* ==========================================================================
+   10. HERO "NOSOTROS" — IMAGEN TRANSPARENTE SIN CAJA CON EFECTO PARALLAX
+   ========================================================================== */
+.nosotros-hero-parallax-stage {
+  perspective: 1200px;
+}
 
+.nosotros-hero-parallax-layer {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transform-style: preserve-3d;
+}
 
+.nosotros-hero-imac-img {
+  background: transparent;
+  filter: drop-shadow(0 28px 38px rgba(4, 9, 28, 0.45))
+          drop-shadow(0 8px 16px rgba(0, 162, 223, 0.14));
+}
 
-
+@media (prefers-reduced-motion: reduce) {
+  .nosotros-hero-parallax-layer {
+    transform: none !important;
+    will-change: auto;
+  }
+}

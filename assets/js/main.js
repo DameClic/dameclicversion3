@@ -319,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initServiceCategoryFilter();
   initCraftedContactForm();
   initCraftedScrollTransitions();
+  initNosotrosHeroParallax();
   initFaqAccordion();
   initCookieConsent();
 });
@@ -966,6 +967,114 @@ function initCraftedScrollTransitions() {
 
   window.addEventListener('resize', updateZoneColor, { passive: true });
   updateZoneColor();
+}
+
+// ==========================================================================
+// 6B. Efecto Parallax del Hero en Página "Nosotros" (Scroll + Perspectiva 3D)
+// ==========================================================================
+function initNosotrosHeroParallax() {
+  const stage = document.querySelector('[data-nosotros-parallax-stage]');
+  const target = document.querySelector('[data-nosotros-parallax-target]');
+  if (!stage || !target) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReducedMotion.matches) return;
+
+  const heroSection = stage.closest('section') || stage;
+  const finePointer = window.matchMedia('(pointer: fine)');
+
+  let targetY = 0;
+  let targetX = 0;
+  let targetRotX = 0;
+  let targetRotY = 0;
+  let targetScale = 1;
+
+  let curY = 0;
+  let curX = 0;
+  let curRotX = 0;
+  let curRotY = 0;
+  let curScale = 1;
+  let rafId = null;
+
+  function computeScrollTargets() {
+    const rect = stage.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const stageCenter = rect.top + rect.height * 0.5;
+    const raw = (vh * 0.5 - stageCenter) / (vh * 0.6 + rect.height * 0.5);
+    const progress = Math.max(-1, Math.min(1, raw));
+
+    const maxTravel = window.innerWidth >= 768 ? 44 : 24;
+    targetY = progress * maxTravel;
+    targetScale = 1 + Math.max(0, progress) * 0.035;
+  }
+
+  function animate() {
+    const ease = 0.1;
+    curY += (targetY - curY) * ease;
+    curX += (targetX - curX) * ease;
+    curRotX += (targetRotX - curRotX) * ease;
+    curRotY += (targetRotY - curRotY) * ease;
+    curScale += (targetScale - curScale) * ease;
+
+    target.style.transform =
+      `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) ` +
+      `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg) ` +
+      `scale(${curScale.toFixed(4)})`;
+
+    const settled =
+      Math.abs(targetY - curY) < 0.05 &&
+      Math.abs(targetX - curX) < 0.05 &&
+      Math.abs(targetRotX - curRotX) < 0.02 &&
+      Math.abs(targetRotY - curRotY) < 0.02 &&
+      Math.abs(targetScale - curScale) < 0.0005;
+
+    if (!settled) {
+      rafId = window.requestAnimationFrame(animate);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function scheduleRender() {
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(animate);
+    }
+  }
+
+  function onScrollOrResize() {
+    computeScrollTargets();
+    scheduleRender();
+  }
+
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+  if (finePointer.matches) {
+    heroSection.addEventListener('pointermove', (event) => {
+      if (window.innerWidth < 1024) return;
+      const rect = heroSection.getBoundingClientRect();
+      const nx = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      const ny = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      targetX = Math.max(-1, Math.min(1, nx)) * 12;
+      targetRotY = Math.max(-1, Math.min(1, nx)) * 3.2;
+      targetRotX = -Math.max(-1, Math.min(1, ny)) * 2.4;
+      scheduleRender();
+    }, { passive: true });
+
+    heroSection.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetRotX = 0;
+      targetRotY = 0;
+      scheduleRender();
+    }, { passive: true });
+  }
+
+  // Posición inicial inmediata sin salto brusco
+  computeScrollTargets();
+  curY = targetY;
+  curScale = targetScale;
+  target.style.transform =
+    `translate3d(0px, ${curY.toFixed(2)}px, 0) scale(${curScale.toFixed(4)})`;
 }
 
 // ==========================================================================
