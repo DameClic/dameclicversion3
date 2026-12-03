@@ -30,3 +30,9 @@ Todo sitio generado debe incluir de forma obligatoria:
 * `@skill:bespoke-editorial-design`: Consultar para lineamientos de Modo Claro por defecto, tipografía, curaduría de fotografías reales, cintillos de clientes en escala de grises, Bento Grids asimétricos y espaciado.
 * `@skill:static-frontend-contract`: Consultar para el flujo de rediseño con imágenes del sitio live, compatibilidad de artefactos, estructura de archivos y plantillas de formularios compatibles con el orquestador.
 * `@skill:seo-compliance-and-readiness`: Consultar para Meta Tags por página, Open Graph, Schema.org JSON-LD, `robots.txt`, `sitemap.xml`, Cookie Consent Manager, páginas legales (`privacidad.html`, `404.html`), accesibilidad WCAG AA y Core Web Vitals.
+
+---
+
+## 6. Documentación Continua (`README.md`)
+* **Obligatorio en cada cambio:** Mantener siempre actualizado `README.md` (sección *Registro de Cambios / Changelog* y tablas de arquitectura/paleta si aplican) registrando cada modificación, nueva página, ajuste visual o refactorización realizada en el sitio web de Dame Clic antes de hacer commit y push.
+
