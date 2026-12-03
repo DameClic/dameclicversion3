@@ -2132,5 +2132,213 @@ body.curtain-active .navbar-reveal {
 .crafted-service-box[data-brand-color="ai"] .crafted-cat-dot        { background-color: #bf00d1; }
 .crafted-service-box[data-brand-color="design"] .crafted-cat-dot    { background-color: #ff4200; }
 
+/* ==========================================================================
+   12. PÁGINA "FAQS" — ACORDEONES EDITORIALES CON GRADIENTE ANIMADO
+       + PALETA OFICIAL DE 4 CATEGORÍAS DAME CLIC
+   ========================================================================== */
+.faq-card-item {
+  --cat-color: #00a2df;
+  --cat-rgb: 0, 162, 223;
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, #010525 0%, #081367 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 14px 32px -12px rgba(1, 5, 37, 0.72);
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.38s ease;
+}
+
+.faq-card-item[data-brand-color="web"]       { --cat-color: #00a2df; --cat-rgb: 0, 162, 223; }
+.faq-card-item[data-brand-color="marketing"] { --cat-color: #35ca00; --cat-rgb: 53, 202, 0; }
+.faq-card-item[data-brand-color="ai"]        { --cat-color: #bf00d1; --cat-rgb: 191, 0, 209; }
+.faq-card-item[data-brand-color="design"]    { --cat-color: #ff4200; --cat-rgb: 255, 66, 0; }
+
+.faq-card-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #081465 0%, #bf00d1 100%);
+  background-size: 220% 220%;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.faq-card-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--cat-rgb), 0.65);
+  box-shadow: 0 20px 44px -12px rgba(191, 0, 209, 0.28),
+              0 10px 24px -8px rgba(var(--cat-rgb), 0.22);
+}
+
+.faq-card-item:hover::before {
+  opacity: 0.92;
+  animation: dsGradientShift 5s ease infinite alternate;
+}
+
+.faq-card-item.is-open {
+  border-color: rgba(var(--cat-rgb), 0.75);
+  box-shadow: 0 22px 48px -12px rgba(var(--cat-rgb), 0.24),
+              0 12px 28px -10px rgba(1, 5, 37, 0.75);
+}
+
+.faq-card-item.is-open::before {
+  opacity: 0.38;
+}
+
+.faq-card-item.is-open:hover::before {
+  opacity: 0.92;
+  animation: dsGradientShift 5s ease infinite alternate;
+}
+
+.faq-num {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #ffffff 30%, var(--cat-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  flex-shrink: 0;
+}
+
+.faq-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(var(--cat-rgb), 0.14);
+  border: 1px solid rgba(var(--cat-rgb), 0.48);
+  color: var(--cat-color);
+  transition: all 0.3s ease;
+}
+
+.faq-card-item:hover .faq-cat-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--cat-color);
+  color: #ffffff;
+}
+
+.faq-toggle-plus {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 0.875rem;
+  background: rgba(var(--cat-rgb), 0.14);
+  border: 1px solid rgba(var(--cat-rgb), 0.42);
+  color: var(--cat-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-card-item.is-open .faq-toggle-plus,
+.faq-card-item:hover .faq-toggle-plus {
+  background: var(--cat-color);
+  border-color: var(--cat-color);
+  color: #ffffff;
+}
+
+.faq-card-item[data-brand-color="marketing"].is-open .faq-toggle-plus,
+.faq-card-item[data-brand-color="marketing"]:hover .faq-toggle-plus {
+  color: #12162a;
+}
+
+.faq-card-item.is-open .faq-toggle-plus svg {
+  transform: rotate(45deg);
+}
+
+.faq-toggle-plus svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-index-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.faq-index-link:hover,
+.faq-index-link.is-active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Tarjetas de los 4 Pilares en Fondo Blanco (Estilo Captura 2 con los 4 Colores Oficiales) */
+.faq-pillar-card {
+  --cat-color: #00a2df;
+  --cat-rgb: 0, 162, 223;
+  --cat-text-light: #00a2df;
+}
+
+.faq-pillar-card[data-brand-color="web"]       { --cat-color: #00a2df; --cat-rgb: 0, 162, 223; --cat-text-light: #00a2df; }
+.faq-pillar-card[data-brand-color="marketing"] { --cat-color: #35ca00; --cat-rgb: 53, 202, 0;  --cat-text-light: #269900; }
+.faq-pillar-card[data-brand-color="ai"]        { --cat-color: #bf00d1; --cat-rgb: 191, 0, 209; --cat-text-light: #bf00d1; }
+.faq-pillar-card[data-brand-color="design"]    { --cat-color: #ff4200; --cat-rgb: 255, 66, 0;  --cat-text-light: #ff4200; }
+
+.faq-pillar-card:hover {
+  border-color: var(--cat-color) !important;
+  box-shadow: 0 20px 40px -10px rgba(18, 22, 42, 0.12),
+              0 0 0 1px rgba(var(--cat-rgb), 0.25) !important;
+}
+
+.faq-pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(var(--cat-rgb), 0.11);
+  border: 1px solid rgba(var(--cat-rgb), 0.34);
+  color: var(--cat-text-light);
+}
+
+.faq-pillar-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--cat-rgb), 0.11);
+  color: var(--cat-text-light);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-pillar-card:hover .faq-pillar-icon {
+  background: var(--cat-color);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 10px 20px -6px rgba(var(--cat-rgb), 0.45);
+}
+
+
 
 

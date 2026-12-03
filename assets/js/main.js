@@ -1095,21 +1095,158 @@ function initNosotrosHeroParallax() {
 }
 
 // ==========================================================================
-// 7. Acordeón de Preguntas Frecuentes (FAQs)
+// 7. Acordeón de Preguntas Frecuentes (FAQs) + Buscador y Filtros en faqs.html
 // ==========================================================================
 function initFaqAccordion() {
-  document.querySelectorAll('[data-faq-btn]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('aria-controls');
-      const panel = document.getElementById(targetId);
-      const icon = btn.querySelector('[data-faq-icon]');
-      if (!panel) return;
+  const faqBtns = Array.from(document.querySelectorAll('[data-faq-btn]'));
+  const faqCards = Array.from(document.querySelectorAll('[data-faq-item]'));
+  const searchInput = document.getElementById('faq-live-search');
+  const clearSearchBtn = document.getElementById('faq-search-clear');
+  const filterBtns = Array.from(document.querySelectorAll('[data-faq-filter]'));
+  const jumpLinks = Array.from(document.querySelectorAll('[data-faq-jump]'));
+  const toggleAllBtn = document.getElementById('faq-toggle-all');
+  const countEl = document.getElementById('faq-results-count');
+  const emptyEl = document.getElementById('faq-empty-state');
+  const resetEmptyBtn = document.getElementById('faq-reset-filters');
 
+  function setFaqState(btn, open) {
+    const targetId = btn.getAttribute('aria-controls');
+    const panel = document.getElementById(targetId);
+    const icon = btn.querySelector('[data-faq-icon]');
+    const card = btn.closest('[data-faq-item]');
+    if (!panel) return;
+
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+    if (card) card.classList.toggle('is-open', open);
+    if (icon) {
+      icon.style.transform = open ? 'rotate(45deg)' : 'rotate(0deg)';
+    }
+  }
+
+  faqBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!expanded));
-      panel.classList.toggle('hidden');
-      if (icon) {
-        icon.style.transform = !expanded ? 'rotate(45deg)' : 'rotate(0deg)';
+      setFaqState(btn, !expanded);
+      syncToggleAllLabel();
+    });
+  });
+
+  function syncToggleAllLabel() {
+    if (!toggleAllBtn || faqBtns.length === 0) return;
+    const visibleBtns = faqBtns.filter(b => {
+      const item = b.closest('[data-faq-item]');
+      return !item || !item.classList.contains('hidden');
+    });
+    const allOpen = visibleBtns.length > 0 && visibleBtns.every(b => b.getAttribute('aria-expanded') === 'true');
+    toggleAllBtn.textContent = allOpen ? 'Contraer todas −' : 'Expandir todas +';
+    toggleAllBtn.dataset.allOpen = String(allOpen);
+  }
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const shouldOpen = toggleAllBtn.dataset.allOpen !== 'true';
+      faqBtns.forEach(btn => {
+        const item = btn.closest('[data-faq-item]');
+        if (!item || !item.classList.contains('hidden')) {
+          setFaqState(btn, shouldOpen);
+        }
+      });
+      syncToggleAllLabel();
+    });
+    syncToggleAllLabel();
+  }
+
+  let activeCategory = 'all';
+
+  function applyFaqFilters() {
+    if (faqCards.length === 0) return;
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    faqCards.forEach(card => {
+      const cat = card.getAttribute('data-faq-cat') || '';
+      const text = (card.textContent || '').toLowerCase();
+      const matchesCat = activeCategory === 'all' || cat.includes(activeCategory);
+      const matchesQuery = !q || text.includes(q);
+      const visible = matchesCat && matchesQuery;
+
+      card.classList.toggle('hidden', !visible);
+      if (visible) {
+        visibleCount += 1;
+        card.classList.add('is-visible');
+        if (q) {
+          const btn = card.querySelector('[data-faq-btn]');
+          if (btn) setFaqState(btn, true);
+        }
+      }
+    });
+
+    if (countEl) {
+      countEl.textContent = visibleCount === 1
+        ? '1 pregunta encontrada'
+        : `${visibleCount} preguntas disponibles`;
+    }
+    if (emptyEl) {
+      emptyEl.classList.toggle('hidden', visibleCount > 0);
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle('hidden', q.length === 0);
+    }
+    syncToggleAllLabel();
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-faq-filter') || 'all';
+      filterBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      applyFaqFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFaqFilters);
+  }
+
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFaqFilters();
+      searchInput.focus();
+    });
+  }
+
+  if (resetEmptyBtn) {
+    resetEmptyBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      activeCategory = 'all';
+      filterBtns.forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-faq-filter') === 'all');
+      });
+      applyFaqFilters();
+    });
+  }
+
+  jumpLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const targetFaqId = link.getAttribute('data-faq-jump');
+      if (!targetFaqId) return;
+      // Ensure all items are visible if user jumped while filtered
+      if (activeCategory !== 'all' || (searchInput && searchInput.value)) {
+        if (searchInput) searchInput.value = '';
+        activeCategory = 'all';
+        filterBtns.forEach(b => {
+          b.classList.toggle('is-active', b.getAttribute('data-faq-filter') === 'all');
+        });
+        applyFaqFilters();
+      }
+      const card = document.getElementById(targetFaqId);
+      if (card) {
+        const btn = card.querySelector('[data-faq-btn]');
+        if (btn) setFaqState(btn, true);
+        jumpLinks.forEach(l => l.classList.toggle('is-active', l === link));
+        syncToggleAllLabel();
       }
     });
   });
