@@ -990,10 +990,11 @@
            BLOQUE 3: LOS 9 SERVICIOS DESTACADOS (Estilo Markene.online & Jupa-LA)
            Inicia en Fondo Blanco (#ffffff) y transiciona sin cortes hacia #12162a
            ======================================================================== -->
-      <section id="servicios" class="py-20 md:py-28 px-6 md:px-10">
-      <div class="max-w-7xl mx-auto">
-
-        <!-- Encabezado de Sección + Barra de Filtros Interactivos en #f0f0f0 -->
+      <section id="servicios" class="pt-0 pb-0">
+        <!-- Encabezado de Sección + Barra de Filtros Interactivos en Fondo Claro -->
+        <div class="bg-white pt-20 pb-12 md:pt-28 md:pb-16 px-6 md:px-10">
+          <div class="max-w-7xl mx-auto">
+            <!-- Encabezado de Sección + Barra de Filtros Interactivos en #f0f0f0 -->
         <div class="text-center max-w-3xl mx-auto mb-10 reveal-block">
           <div class="agency-eyebrow justify-center mb-3">
             <span data-i18n="services_eyebrow">Soluciones Digitales para cada Etapa de su Negocio</span>
@@ -1007,7 +1008,7 @@
         </div>
 
         <!-- Botones de Filtro en Estado Inactivo (#f0f0f0) y Hover Naranja (#ff4200) -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal-block" role="tablist" aria-label="Filtrar servicios destacados">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-0 reveal-block" role="tablist" aria-label="Filtrar servicios destacados">
           <button type="button" data-service-filter="all" data-i18n="filter_all" class="btn-inactive is-active px-5 py-2.5 text-xs">
             Todos los Servicios (9)
           </button>
@@ -1021,741 +1022,797 @@
             Graphic Design &amp; Branding
           </button>
         </div>
+          </div>
+        </div>
 
-        <!-- Lista de los 9 Servicios Destacados — Rediseño 2 Columnas (Estilo Pixated) con Separador Gris de 2px y Tabs -->
-        <div id="services-list" class="border-t-2 border-[#e2e6f0] mt-4">
+        <!-- Lista de los 9 Servicios Destacados — Bandas Intercaladas estilo "Nosotros" -->
+        <div id="services-list" class="w-full">
 
-          <!-- 1. Marketing Digital -->
-          <article id="servicio-marketing-digital" data-service-category="marketing" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-marketing-digital.png" alt="Digital Marketing Services in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+
+          <!-- 1. Digital Marketing (Fondo Azul #12162a + Gradiente Animado) -->
+          <article id="servicio-marketing-digital" data-service-category="marketing" class="service-showcase-band service-band--dark reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-marketing-digital.png"
+                           alt="Digital Marketing Services in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#eef7fc] border border-[#d2ebf8] text-[11px] font-extrabold text-[#00a2df] font-heading">
-                    01 · 360° Strategy
-                  </span>
-                  <span data-i18n="srv1_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    360° Strategy &amp; Conversion
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        01 · 360° Strategy
+                      </span>
+                      <span data-i18n="srv1_meta" class="service-band-meta">
+                        360° Strategy &amp; Conversion
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv1_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Digital Marketing
-                </h3>
-                <h4 data-i18n="srv1_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Boosts your business results
-                </h4>
+                    <h3 data-i18n="srv1_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Digital Marketing
+                    </h3>
+                    <h4 data-i18n="srv1_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Boosts your business results
+                    </h4>
 
-                <p data-i18n="srv1_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  Increase your sales with the best digital marketing strategies online. Talk today with a results specialist to start SEO, PPC, social media, websites, and more.
-                </p>
+                    <p data-i18n="srv1_desc" class="service-band-desc mt-4">
+                      Increase your sales with the best digital marketing strategies online. Talk today with a results specialist to start SEO, PPC, social media, websites, and more.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Multi-channel acquisition campaigns driving high-intent qualified traffic</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Funnel optimization to consistently lower Cost Per Acquisition (CPA)</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Executive dashboards with transparent conversion and ROI metrics</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Multi-channel acquisition campaigns driving high-intent qualified traffic</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Funnel optimization to consistently lower Cost Per Acquisition (CPA)</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Executive dashboards with transparent conversion and ROI metrics</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Marketing Digital')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Digital%20Marketing" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Marketing Digital')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Digital%20Marketing" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 2. Online Store -->
-          <article id="servicio-tienda-en-linea" data-service-category="web" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-tienda-en-linea.png" alt="Online Store E-Commerce Solutions in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 2. Online Store (Fondo Blanco #ffffff + Caja Editorial Clara) -->
+          <article id="servicio-tienda-en-linea" data-service-category="web" class="service-showcase-band service-band--light reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-tienda-en-linea.png"
+                           alt="Online Store E-Commerce Solutions in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#fdf2f8] border border-[#fce7f3] text-[11px] font-extrabold text-[#e6007e] font-heading">
-                    02 · 24/7 E-Commerce
-                  </span>
-                  <span data-i18n="srv2_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    24/7 E-Commerce
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        02 · 24/7 E-Commerce
+                      </span>
+                      <span data-i18n="srv2_meta" class="service-band-meta">
+                        24/7 E-Commerce
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv2_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Online Store
-                </h3>
-                <h4 data-i18n="srv2_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Ready to sell to the world
-                </h4>
+                    <h3 data-i18n="srv2_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Online Store
+                    </h3>
+                    <h4 data-i18n="srv2_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Ready to sell to the world
+                    </h4>
 
-                <p data-i18n="srv2_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  With an online store you are ready to sell worldwide. Contact us today and start selling your products easily, securely, and effectively with bank payment gateways.
-                </p>
+                    <p data-i18n="srv2_desc" class="service-band-desc mt-4">
+                      With an online store you are ready to sell worldwide. Contact us today and start selling your products easily, securely, and effectively with bank payment gateways.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Credit card and local Costa Rican payment gateway integrations</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Intuitive self-managed back-office for inventory, prices, and orders</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Ultra-fast checkout optimized for mobile shoppers and high conversion</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Credit card and local Costa Rican payment gateway integrations</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Intuitive self-managed back-office for inventory, prices, and orders</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Ultra-fast checkout optimized for mobile shoppers and high conversion</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Tienda en Línea')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/tienda-en-linea" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Online%20Store" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Tienda en Línea')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/tienda-en-linea" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Online%20Store" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 3. Websites -->
-          <article id="servicio-paginas-web" data-service-category="web" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-paginas-web.png" alt="Website Design and Development in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 3. Websites (Fondo Azul #12162a + Gradiente Animado) -->
+          <article id="servicio-paginas-web" data-service-category="web" class="service-showcase-band service-band--dark reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-paginas-web.png"
+                           alt="Website Design and Development in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#fdf2f8] border border-[#fce7f3] text-[11px] font-extrabold text-[#e6007e] font-heading">
-                    03 · Web Architecture
-                  </span>
-                  <span data-i18n="srv3_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Conversion Architecture
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        03 · Web Architecture
+                      </span>
+                      <span data-i18n="srv3_meta" class="service-band-meta">
+                        Conversion Architecture
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv3_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Websites
-                </h3>
-                <h4 data-i18n="srv3_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  100% self-manageable responsive sites
-                </h4>
+                    <h3 data-i18n="srv3_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Websites
+                    </h3>
+                    <h4 data-i18n="srv3_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      100% self-manageable responsive sites
+                    </h4>
 
-                <p data-i18n="srv3_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  Multiply your business opportunities and stand out online with modern, attractive designs, responsive websites for tablets and phones, 100% self-manageable and ready for digital marketing.
-                </p>
+                    <p data-i18n="srv3_desc" class="service-band-desc mt-4">
+                      Multiply your business opportunities and stand out online with modern, attractive designs, responsive websites for tablets and phones, 100% self-manageable and ready for digital marketing.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Bespoke visual editorial design aligned with your brand identity</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Sub-second load times optimized for Google Core Web Vitals</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Engineered for organic SEO ranking and high-converting paid traffic</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Bespoke visual editorial design aligned with your brand identity</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Sub-second load times optimized for Google Core Web Vitals</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Engineered for organic SEO ranking and high-converting paid traffic</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Páginas Web')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-paginas-web" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Websites" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Páginas Web')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-paginas-web" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Websites" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 4. Google Ads -->
-          <article id="servicio-google-ads" data-service-category="marketing" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-google-ads.png" alt="Google Ads Management in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 4. Google Ads (Fondo Blanco #ffffff + Caja Editorial Clara) -->
+          <article id="servicio-google-ads" data-service-category="marketing" class="service-showcase-band service-band--light reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-google-ads.png"
+                           alt="Google Ads Management in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#eef7fc] border border-[#d2ebf8] text-[11px] font-extrabold text-[#00a2df] font-heading">
-                    04 · Paid Ads
-                  </span>
-                  <span data-i18n="srv4_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Paid Search (PPC / SEM)
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        04 · Paid Ads
+                      </span>
+                      <span data-i18n="srv4_meta" class="service-band-meta">
+                        Paid Search (PPC / SEM)
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv4_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Google Ads
-                </h3>
-                <h4 data-i18n="srv4_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  First page of Google instantly
-                </h4>
+                    <h3 data-i18n="srv4_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Google Ads
+                    </h3>
+                    <h4 data-i18n="srv4_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      First page of Google instantly
+                    </h4>
 
-                <p data-i18n="srv4_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  Thousands of people search for companies like yours online. Appear on the first page of Google, get more phone calls and store visits, achieve instant results, and pay only per click.
-                </p>
+                    <p data-i18n="srv4_desc" class="service-band-desc mt-4">
+                      Thousands of people search for companies like yours online. Appear on the first page of Google, get more phone calls and store visits, achieve instant results, and pay only per click.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Instant visibility in front of active high-intent buyers</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Total budget control paying strictly for qualified clicks</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Search Network, Display, YouTube, and strategic Retargeting</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Instant visibility in front of active high-intent buyers</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Total budget control paying strictly for qualified clicks</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Search Network, Display, YouTube, and strategic Retargeting</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Google Ads')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Google%20Ads" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Google Ads')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Google%20Ads" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 5. SEO & GEO -->
-          <article id="servicio-seo-geo" data-service-category="marketing" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-seo.png" alt="SEO and Generative Engine Optimization in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 5. SEO and GEO (Fondo Azul #12162a + Gradiente Animado) -->
+          <article id="servicio-seo-geo" data-service-category="marketing" class="service-showcase-band service-band--dark reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-seo.png"
+                           alt="SEO and Generative Engine Optimization in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#eef7fc] border border-[#d2ebf8] text-[11px] font-extrabold text-[#00a2df] font-heading">
-                    05 · SEO &amp; AI Search
-                  </span>
-                  <span data-i18n="srv5_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Google &amp; AI Search Visibility
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        05 · SEO &amp; AI Search
+                      </span>
+                      <span data-i18n="srv5_meta" class="service-band-meta">
+                        Google &amp; AI Search Visibility
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv5_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  SEO and GEO
-                </h3>
-                <h4 data-i18n="srv5_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Search Engine &amp; Generative AI Optimization
-                </h4>
+                    <h3 data-i18n="srv5_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      SEO and GEO
+                    </h3>
+                    <h4 data-i18n="srv5_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Search Engine &amp; Generative AI Optimization
+                    </h4>
 
-                <p data-i18n="srv5_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  If your website does not appear on Google or AI platforms, you need SEO and GEO. Optimization improves your website ranking so more qualified prospects find your business.
-                </p>
+                    <p data-i18n="srv5_desc" class="service-band-desc mt-4">
+                      If your website does not appear on Google or AI platforms, you need SEO and GEO. Optimization improves your website ranking so more qualified prospects find your business.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Optimization for Google and Generative AI engines (ChatGPT, Perplexity, Gemini)</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Semantic architecture, Schema.org structured data, and Core Web Vitals</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">High commercial-intent keyword strategy for long-term organic authority</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Optimization for Google and Generative AI engines (ChatGPT, Perplexity, Gemini)</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Semantic architecture, Schema.org structured data, and Core Web Vitals</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">High commercial-intent keyword strategy for long-term organic authority</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('SEO y GEO')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20SEO%20and%20GEO" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('SEO y GEO')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20SEO%20and%20GEO" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 6. Social Media -->
-          <article id="servicio-redes-sociales" data-service-category="marketing" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-redes-sociales.png" alt="Social Media Management in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 6. Social Media (Fondo Blanco #ffffff + Caja Editorial Clara) -->
+          <article id="servicio-redes-sociales" data-service-category="marketing" class="service-showcase-band service-band--light reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-redes-sociales.png"
+                           alt="Social Media Management in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#eef7fc] border border-[#d2ebf8] text-[11px] font-extrabold text-[#00a2df] font-heading">
-                    06 · Social Media
-                  </span>
-                  <span data-i18n="srv6_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Content &amp; Community
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        06 · Social Media
+                      </span>
+                      <span data-i18n="srv6_meta" class="service-band-meta">
+                        Content &amp; Community
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv6_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Social Media
-                </h3>
-                <h4 data-i18n="srv6_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Genuine connection with your audience
-                </h4>
+                    <h3 data-i18n="srv6_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Social Media
+                    </h3>
+                    <h4 data-i18n="srv6_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Genuine connection with your audience
+                    </h4>
 
-                <p data-i18n="srv6_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  We specialize in content design that reaches the right audiences and builds real connections with your customers. We deliver the design and strategies required for commercial success.
-                </p>
+                    <p data-i18n="srv6_desc" class="service-band-desc mt-4">
+                      We specialize in content design that reaches the right audiences and builds real connections with your customers. We deliver the design and strategies required for commercial success.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Creative high-impact visual content tailored for each social network</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Laser-targeted campaigns on Meta (Instagram &amp; Facebook Ads) and LinkedIn</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Continuous engagement strategies to turn followers into active paying clients</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Creative high-impact visual content tailored for each social network</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Laser-targeted campaigns on Meta (Instagram &amp; Facebook Ads) and LinkedIn</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Continuous engagement strategies to turn followers into active paying clients</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Redes Sociales')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Social%20Media" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Redes Sociales')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-marketing-digital" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Social%20Media" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 7. Analytics -->
-          <article id="servicio-analitica" data-service-category="marketing" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-analitica-web.png" alt="Web Analytics and Business Intelligence in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 7. Analytics (Fondo Azul #12162a + Gradiente Animado) -->
+          <article id="servicio-analitica" data-service-category="marketing" class="service-showcase-band service-band--dark reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-analitica-web.png"
+                           alt="Web Analytics and Business Intelligence in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#eef7fc] border border-[#d2ebf8] text-[11px] font-extrabold text-[#00a2df] font-heading">
-                    07 · Data &amp; ROI
-                  </span>
-                  <span data-i18n="srv7_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Data &amp; Return on Investment
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        07 · Data &amp; ROI
+                      </span>
+                      <span data-i18n="srv7_meta" class="service-band-meta">
+                        Data &amp; Return on Investment
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv7_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Analytics
-                </h3>
-                <h4 data-i18n="srv7_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Incremental, direct, and measurable sales
-                </h4>
+                    <h3 data-i18n="srv7_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Analytics
+                    </h3>
+                    <h4 data-i18n="srv7_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Incremental, direct, and measurable sales
+                    </h4>
 
-                <p data-i18n="srv7_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  Digital marketing strategies are measurable and quantifiable. At Dame Clic we analyze results and help improve user experience and conversion funnels with our web analytics services.
-                </p>
+                    <p data-i18n="srv7_desc" class="service-band-desc mt-4">
+                      Digital marketing strategies are measurable and quantifiable. At Dame Clic we analyze results and help improve user experience and conversion funnels with our web analytics services.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Implementation and audit of Google Analytics 4 (GA4) and Tag Manager</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Comprehensive funnel analysis, ecommerce events, and user heatmaps</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Periodic executive reporting for confident data-backed decisions</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Implementation and audit of Google Analytics 4 (GA4) and Tag Manager</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Comprehensive funnel analysis, ecommerce events, and user heatmaps</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Periodic executive reporting for confident data-backed decisions</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Analítica')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-analitica-web" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Analytics" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Analítica')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-analitica-web" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Analytics" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 8. Graphic Design -->
-          <article id="servicio-diseno-grafico" data-service-category="design" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-diseno-grafico.png" alt="Corporate Graphic Design and Branding in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 8. Graphic Design (Fondo Blanco #ffffff + Caja Editorial Clara) -->
+          <article id="servicio-diseno-grafico" data-service-category="design" class="service-showcase-band service-band--light reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-diseno-grafico.png"
+                           alt="Corporate Graphic Design and Branding in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#f5f3ff] border border-[#ede9fe] text-[11px] font-extrabold text-[#7c3aed] font-heading">
-                    08 · Identity &amp; Branding
-                  </span>
-                  <span data-i18n="srv8_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Visual Identity &amp; Branding
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        08 · Identity &amp; Branding
+                      </span>
+                      <span data-i18n="srv8_meta" class="service-band-meta">
+                        Visual Identity &amp; Branding
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv8_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Graphic Design
-                </h3>
-                <h4 data-i18n="srv8_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Your best corporate image advisory
-                </h4>
+                    <h3 data-i18n="srv8_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Graphic Design
+                    </h3>
+                    <h4 data-i18n="srv8_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Your best corporate image advisory
+                    </h4>
 
-                <p data-i18n="srv8_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  We design creative, modern, and assertive proposals with a skilled team ready to communicate and position your brand or product effectively with your target audience.
-                </p>
+                    <p data-i18n="srv8_desc" class="service-band-desc mt-4">
+                      We design creative, modern, and assertive proposals with a skilled team ready to communicate and position your brand or product effectively with your target audience.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Logo creation, brand manuals, and corporate visual systems</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Digital advertising collaterals, digital catalogs, and presentations</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Flawless aesthetic consistency across every brand touchpoint</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Logo creation, brand manuals, and corporate visual systems</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Digital advertising collaterals, digital catalogs, and presentations</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Flawless aesthetic consistency across every brand touchpoint</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Diseño Gráfico')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/servicios-diseno-grafico" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Graphic%20Design" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Diseño Gráfico')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/servicios-diseno-grafico" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Graphic%20Design" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 9. Web Hosting -->
-          <article id="servicio-hospedaje-web" data-service-category="web" class="pixated-service-row reveal-block">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <!-- Visual Column: Mockup with Pixated Angular Ribbons -->
-              <div>
-                <div class="pixated-mockup-stage">
-                  <span class="pixated-ribbon pixated-ribbon-1" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-2" aria-hidden="true"></span>
-                  <span class="pixated-ribbon pixated-ribbon-3" aria-hidden="true"></span>
-                  <div class="pixated-img-wrap">
-                    <img src="./assets/images/servicio-hospedaje-web.png" alt="High Speed Cloud Web Hosting and SSL in Costa Rica — Dame Clic" class="pixated-device-img" loading="lazy" decoding="async" />
+          <!-- 9. Web Hosting (Fondo Azul #12162a + Gradiente Animado) -->
+          <article id="servicio-hospedaje-web" data-service-category="web" class="service-showcase-band service-band--dark reveal-block">
+            <div class="max-w-7xl mx-auto">
+              <div class="service-showcase-card p-7 sm:p-10 lg:p-14 group">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                  <!-- Columna Visual: Espacio dedicado para foto / mockup del producto -->
+                  <div class="service-mockup-col lg:col-span-5">
+                    <div class="service-mockup-stage">
+                      <img src="./assets/images/servicio-hospedaje-web.png"
+                           alt="High Speed Cloud Web Hosting and SSL in Costa Rica — Dame Clic"
+                           width="800"
+                           height="800"
+                           loading="lazy"
+                           decoding="async"
+                           class="service-mockup-img" />
+                    </div>
                   </div>
-                  <span class="pixated-ground-shadow" aria-hidden="true"></span>
-                </div>
-              </div>
 
-              <!-- Content Column: Editorial, Bold Typography, Bullets & CTAs -->
-              <div class="flex flex-col justify-center">
-                <div class="flex items-center gap-2.5 mb-2.5">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#fdf2f8] border border-[#fce7f3] text-[11px] font-extrabold text-[#e6007e] font-heading">
-                    09 · Hosting &amp; Cloud
-                  </span>
-                  <span data-i18n="srv9_meta" class="text-xs font-bold uppercase tracking-wider text-[#7e8b9e]">
-                    Cloud Infrastructure &amp; SSL
-                  </span>
-                </div>
+                  <!-- Columna de Contenido: Editorial, Puntos de Valor y Acciones -->
+                  <div class="service-content-col lg:col-span-7 flex flex-col justify-center">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span class="service-band-badge">
+                        09 · Hosting &amp; Cloud
+                      </span>
+                      <span data-i18n="srv9_meta" class="service-band-meta">
+                        Cloud Infrastructure &amp; SSL
+                      </span>
+                    </div>
 
-                <h3 data-i18n="srv9_title" class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#12162a] tracking-tight leading-tight font-heading">
-                  Web Hosting
-                </h3>
-                <h4 data-i18n="srv9_sub" class="text-base sm:text-lg font-bold text-[#00a2df] mt-1.5 font-heading">
-                  Reliable, stable, secure, and scalable
-                </h4>
+                    <h3 data-i18n="srv9_title" class="service-band-title text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                      Web Hosting
+                    </h3>
+                    <h4 data-i18n="srv9_sub" class="service-band-subtitle text-base sm:text-lg font-bold mt-1.5">
+                      Reliable, stable, secure, and scalable
+                    </h4>
 
-                <p data-i18n="srv9_desc" class="mt-4 text-base sm:text-[18px] text-[#465068] leading-relaxed">
-                  Web hosting is the online service that allows you to publish your website on the Internet. Whether you need a website, online store, or landing page, we offer starter to enterprise plans.
-                </p>
+                    <p data-i18n="srv9_desc" class="service-band-desc mt-4">
+                      Web hosting is the online service that allows you to publish your website on the Internet. Whether you need a website, online store, or landing page, we offer starter to enterprise plans.
+                    </p>
 
-                <!-- Key Bullets -->
-                <ul class="mt-5 space-y-2.5 text-sm sm:text-base text-[#12162a]">
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">High-speed SSD cloud storage with guaranteed 99.9% uptime</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Free SSL security certificates and intelligent firewall protection</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-[#00a2df] flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="font-medium">Secure business email mailboxes with proactive antispam filters</span>
-                  </li>
-                </ul>
+                    <!-- Puntos Clave de Valor -->
+                    <ul class="service-band-list service-band-divider mt-6 pt-6 space-y-2.5 text-sm sm:text-base">
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">High-speed SSD cloud storage with guaranteed 99.9% uptime</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Free SSL security certificates and intelligent firewall protection</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <svg class="service-band-check w-5 h-5 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="font-medium">Secure business email mailboxes with proactive antispam filters</span>
+                      </li>
+                    </ul>
 
-                <!-- CTAs -->
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                  <a href="#contacto" onclick="window.selectService && window.selectService('Hospedaje Web')" data-i18n="btn_quote_now" class="btn-dameclic px-5 py-3 bg-[#00a2df] hover:bg-[#0086ba] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
-                    <span>Quote now</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://dameclic.com/dominio-hospedaje-y-certificacion-web" target="_blank" rel="noopener" data-i18n="btn_learn_more" class="btn-inactive px-5 py-3 text-xs font-semibold inline-flex items-center gap-1.5">
-                    <span>Learn more</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Web%20Hosting" target="_blank" rel="noopener" class="btn-inactive px-4 py-3 text-xs font-semibold inline-flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5b] ml-auto sm:ml-0">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
+                    <!-- Acciones: Cotizar ahora, Ver más y WhatsApp -->
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                      <a href="#contacto" onclick="window.selectService && window.selectService('Hospedaje Web')" class="btn-dameclic px-5 py-3 bg-[#00a2df] text-white text-xs font-bold shadow-sm inline-flex items-center gap-2">
+                        <span data-i18n="btn_quote_now">Quote now</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://dameclic.com/dominio-hospedaje-y-certificacion-web" target="_blank" rel="noopener" class="service-btn-more px-5 py-3 text-xs">
+                        <span data-i18n="btn_learn_more">Learn more</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://api.whatsapp.com/send?phone=50622713829&text=Hello%20Dame%20Clic,%20I%20would%20like%20a%20quote%20for%20Web%20Hosting" target="_blank" rel="noopener" class="service-btn-whatsapp px-4 py-3 text-xs">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.311.045-.698.077-2.274-.576-1.547-.64-2.533-2.203-2.61-2.306-.078-.103-.625-.832-.625-1.587 0-.756.395-1.127.536-1.277.142-.15.311-.188.416-.188.104 0 .209.002.3.007.095.006.223-.036.35.267.132.316.45 1.096.49 1.176.04.08.066.174.013.279-.053.104-.08.169-.158.261-.078.092-.164.205-.235.275-.079.079-.161.165-.069.323.092.158.409.674.877 1.09.602.535 1.11.7 1.268.78.158.079.25.066.342-.04.092-.105.394-.459.5-.616.105-.158.21-.131.353-.079.144.053.914.431 1.071.509.158.079.263.118.302.184.039.066.039.382-.105.787z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
               </div>
             </div>
           </article>
 
         </div>
-      </div>
       </section>
 
       <!-- BLOQUE 4: DESTACADO DE SUSCRIPCIÓN GRATUITA ("Reciba Contenido GRATUITO, Regístrese Ahora") -->

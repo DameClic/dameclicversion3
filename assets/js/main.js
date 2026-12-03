@@ -654,6 +654,20 @@ function initServiceCategoryFilter() {
   const cards = document.querySelectorAll('[data-service-category]');
   if (filterBtns.length === 0) return;
 
+  function applyAlternatingBandThemes() {
+    let visibleIdx = 0;
+    cards.forEach(card => {
+      if (!card.classList.contains('service-showcase-band')) return;
+      if (card.classList.contains('hidden')) return;
+      const isDark = visibleIdx % 2 === 0;
+      card.classList.toggle('service-band--dark', isDark);
+      card.classList.toggle('service-band--light', !isDark);
+      visibleIdx += 1;
+    });
+  }
+
+  applyAlternatingBandThemes();
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const cat = btn.getAttribute('data-service-filter');
@@ -670,6 +684,9 @@ function initServiceCategoryFilter() {
           card.classList.add('hidden');
         }
       });
+
+      applyAlternatingBandThemes();
+      window.dispatchEvent(new Event('resize'));
     });
   });
 }

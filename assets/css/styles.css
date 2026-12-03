@@ -1588,3 +1588,388 @@ body.curtain-active .navbar-reveal {
     will-change: auto;
   }
 }
+
+/* ==========================================================================
+   11. SERVICIOS DESTACADOS (HOME) — BANDAS INTERCALADAS ESTILO "NOSOTROS"
+       - Impar (.service-band--dark): Fondo #12162a + Caja Gradiente Animado
+         (#010525 -> #081367 y Hover #081465 -> #bf00d1, Bloque "Resultados Tangibles")
+       - Par   (.service-band--light): Fondo #ffffff + Caja Editorial Clara
+         (#f8fafc -> Hover #ffffff + borde #bf00d1, Bloque "Misión, Visión y Valores")
+   ========================================================================== */
+.service-showcase-band {
+  width: 100%;
+  padding: 3.25rem 1.5rem;
+  transition: background-color 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .service-showcase-band {
+    padding: 4.5rem 2.5rem;
+  }
+}
+
+/* Banda Oscura — Idéntica al bloque "Resultados Tangibles que Respaldan Cada Decisión" */
+.service-band--dark {
+  background-color: #12162a;
+}
+
+/* Banda Clara — Idéntica al bloque "Misión, Visión y Valores Fundamentales" */
+.service-band--light {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e6f0;
+  border-bottom: 1px solid #e2e6f0;
+}
+
+/* Tarjeta interior base */
+.service-showcase-card {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Variante Oscura (.nosotros-gradient-card) */
+.service-band--dark .service-showcase-card {
+  background: linear-gradient(145deg, #010525 0%, #081367 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 16px 36px -12px rgba(1, 5, 37, 0.7);
+  color: #ffffff;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.45s ease;
+}
+
+.service-band--dark .service-showcase-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #081465 0%, #bf00d1 100%);
+  background-size: 220% 220%;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.service-band--dark .service-showcase-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(8, 20, 101, 0.8), rgba(191, 0, 209, 0.8));
+  opacity: 0;
+  z-index: -2;
+  transition: opacity 0.4s ease;
+}
+
+.service-band--dark .service-showcase-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(191, 0, 209, 0.65);
+  box-shadow: 0 24px 50px -12px rgba(191, 0, 209, 0.32),
+              0 10px 25px -8px rgba(8, 20, 101, 0.5);
+}
+
+.service-band--dark .service-showcase-card:hover::before {
+  opacity: 1;
+  animation: dsGradientShift 5s ease infinite alternate;
+}
+
+.service-band--dark .service-showcase-card:hover::after {
+  opacity: 0.6;
+}
+
+/* Variante Clara (.nosotros-light-card) */
+.service-band--light .service-showcase-card {
+  background: #f8fafc;
+  border: 2px solid #e2e6f0;
+  box-shadow: 0 4px 20px -4px rgba(18, 22, 42, 0.05);
+  color: #12162a;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.4s ease,
+              background-color 0.35s ease;
+}
+
+.service-band--light .service-showcase-card:hover {
+  transform: translateY(-6px);
+  background: #ffffff;
+  border-color: #bf00d1;
+  box-shadow: 0 20px 40px -10px rgba(18, 22, 42, 0.12),
+              0 0 0 1px rgba(191, 0, 209, 0.2);
+}
+
+/* Alternancia visual izquierda / derecha del Mockup en escritorio */
+@media (min-width: 1024px) {
+  .service-band--light .service-mockup-col {
+    order: 2;
+  }
+  .service-band--light .service-content-col {
+    order: 1;
+  }
+}
+
+/* Espacio dedicado para la foto / mockup del producto */
+.service-mockup-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+  .service-mockup-stage {
+    min-height: 390px;
+    padding: 2.5rem 2rem;
+  }
+}
+
+.service-band--dark .service-mockup-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(0, 162, 223, 0.20), rgba(1, 5, 37, 0.45) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.service-band--dark .service-showcase-card:hover .service-mockup-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 192, 251, 0.22), rgba(8, 20, 101, 0.35) 72%);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.service-band--light .service-mockup-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(0, 162, 223, 0.11), rgba(255, 255, 255, 0.92) 74%);
+  border: 1px solid #e2e6f0;
+}
+
+.service-band--light .service-showcase-card:hover .service-mockup-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(191, 0, 209, 0.09), rgba(248, 250, 252, 0.96) 74%);
+  border-color: rgba(191, 0, 209, 0.30);
+}
+
+.service-mockup-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  max-height: 330px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.service-band--dark .service-mockup-img {
+  filter: drop-shadow(0 24px 34px rgba(1, 5, 37, 0.65));
+}
+
+.service-band--light .service-mockup-img {
+  filter: drop-shadow(0 20px 28px rgba(18, 22, 42, 0.16));
+}
+
+.service-showcase-card:hover .service-mockup-img {
+  transform: translateY(-6px) scale(1.035);
+}
+
+/* Badges y Metadatos adaptativos */
+.service-band-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: 'Manrope', sans-serif;
+  transition: all 0.35s ease;
+}
+
+.service-band--dark .service-band-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 162, 223, 0.45);
+  color: #00a2df;
+}
+
+.service-band--dark .service-showcase-card:hover .service-band-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 192, 251, 0.55);
+  color: #ffc0fb;
+}
+
+.service-band--light .service-band-badge {
+  background: rgba(191, 0, 209, 0.09);
+  border: 1px solid rgba(191, 0, 209, 0.28);
+  color: #bf00d1;
+}
+
+.service-band-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.35s ease;
+}
+
+.service-band--dark .service-band-meta {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.service-band--light .service-band-meta {
+  color: #64748b;
+}
+
+/* Tipografía adaptativa dentro de la tarjeta */
+.service-band-title {
+  font-family: 'Manrope', sans-serif;
+  transition: color 0.35s ease;
+}
+
+.service-band--dark .service-band-title {
+  color: #ffffff;
+}
+
+.service-band--light .service-band-title {
+  color: #12162a;
+}
+
+.service-band-subtitle {
+  font-family: 'Manrope', sans-serif;
+  color: #00a2df;
+  transition: color 0.35s ease;
+}
+
+.service-band--dark .service-showcase-card:hover .service-band-subtitle {
+  color: #ffc0fb;
+}
+
+.service-band--light .service-showcase-card:hover .service-band-subtitle {
+  color: #bf00d1;
+}
+
+.service-band-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  transition: color 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .service-band-desc {
+    font-size: 1.0625rem;
+  }
+}
+
+.service-band--dark .service-band-desc {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.service-band--light .service-band-desc {
+  color: #465068;
+}
+
+/* Divisor editorial */
+.service-band-divider {
+  transition: border-color 0.35s ease;
+}
+
+.service-band--dark .service-band-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.service-band--light .service-band-divider {
+  border-top: 1px solid #e2e6f0;
+}
+
+/* Lista de puntos de valor */
+.service-band-list {
+  transition: color 0.35s ease;
+}
+
+.service-band--dark .service-band-list {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.service-band--light .service-band-list {
+  color: #12162a;
+}
+
+.service-band-check {
+  color: #00a2df;
+  transition: color 0.35s ease;
+}
+
+.service-band--dark .service-showcase-card:hover .service-band-check {
+  color: #ffc0fb;
+}
+
+.service-band--light .service-showcase-card:hover .service-band-check {
+  color: #bf00d1;
+}
+
+/* Botón secundario "Ver más" adaptativo */
+.service-btn-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.75rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.service-band--dark .service-btn-more {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.service-band--light .service-btn-more {
+  background-color: #f0f0f0;
+  color: #12162a;
+  border: 1px solid #dfe3ec;
+}
+
+.service-btn-more:hover {
+  background-color: #ff4200 !important;
+  border-color: #ff4200 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(255, 66, 0, 0.34);
+}
+
+/* Botón "WhatsApp" adaptativo */
+.service-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.75rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.service-band--dark .service-btn-whatsapp {
+  background-color: rgba(37, 211, 102, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+}
+
+.service-band--light .service-btn-whatsapp {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.service-btn-whatsapp:hover {
+  background-color: #25D366 !important;
+  border-color: #25D366 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(37, 211, 102, 0.38);
+}
+
