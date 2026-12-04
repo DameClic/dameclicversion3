@@ -321,6 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCraftedScrollTransitions();
   initNosotrosHeroParallax();
   initFaqAccordion();
+  initCulinaryBlog();
   initCookieConsent();
 });
 
@@ -531,6 +532,8 @@ function initSearchDrawer() {
 
   const catalog = [
     { title: 'Quiénes Somos — Trayectoria, Misión y Valores de Dame Clic', tag: 'Nosotros', href: 'nosotros.html' },
+    { title: 'Blog Editorial Dame Clic — Todos los Artículos', tag: 'Blog', href: 'blog.html' },
+    { title: 'Preguntas Frecuentes (FAQs) — Dominios, Hosting, Web y Marketing', tag: 'FAQs', href: 'faqs.html' },
     { title: 'Marketing Digital — Estrategia 360°', tag: 'Servicio', href: 'index.html#servicio-marketing-digital' },
     { title: 'Tienda en Línea — E-Commerce y Pasarelas', tag: 'Servicio', href: 'index.html#servicio-tienda-en-linea' },
     { title: 'Páginas Web — Arquitectura de Conversión', tag: 'Servicio', href: 'index.html#servicio-paginas-web' },
@@ -540,10 +543,22 @@ function initSearchDrawer() {
     { title: 'Analítica Web — Medición de Ventas y ROI', tag: 'Servicio', href: 'index.html#servicio-analitica' },
     { title: 'Diseño Gráfico — Branding e Imagen Corporativa', tag: 'Servicio', href: 'index.html#servicio-diseno-grafico' },
     { title: 'Hospedaje Web — Dominio, Hosting y SSL', tag: 'Servicio', href: 'index.html#servicio-hospedaje-web' },
-    { title: '¿Cansado de los “Me gusta” que no venden?', tag: 'Blog', href: 'index.html#blog' },
-    { title: 'Deja de perder clientes por un sitio web obsoleto', tag: 'Blog', href: 'index.html#blog' },
-    { title: 'Más allá de la IA: Power Pack en Google Ads', tag: 'Blog', href: 'index.html#blog' },
-    { title: 'AEO, GEO y VSO: El siguiente paso más allá del SEO', tag: 'Blog', href: 'index.html#blog' },
+    { title: '¿Cansado de los “Me gusta” que no venden? Redes sociales en Costa Rica', tag: 'Marketing Digital', href: 'blog-redes-sociales-costa-rica.html' },
+    { title: 'Deja de perder clientes por un sitio web obsoleto: Guía definitiva', tag: 'Desarrollo Web', href: 'blog-sitio-web-obsoleto.html' },
+    { title: 'Más allá de la IA: Power Pack en Google Ads en 2026', tag: 'Inteligencia Artificial', href: 'blog-google-ads-power-pack-2026.html' },
+    { title: 'Psicología del Color: El Lenguaje Silencioso de tu Marca', tag: 'Diseño Gráfico', href: 'blog-psicologia-del-color-marca.html' },
+    { title: 'La Nueva Era de Google Ads: IA Max Search, Demand Gen y PMax', tag: 'Inteligencia Artificial', href: 'blog-nueva-era-google-ads-ia.html' },
+    { title: 'AEO y VSO: el siguiente paso más allá del SEO', tag: 'Inteligencia Artificial', href: 'blog-aeo-y-vso-mas-alla-del-seo.html' },
+    { title: 'La revolución silenciosa de Google Ads: 3 pilares de IA', tag: 'Inteligencia Artificial', href: 'blog-revolucion-silenciosa-google-ads-ia.html' },
+    { title: '¿Qué es AEO? Y sus diferencias frente al SEO', tag: 'Inteligencia Artificial', href: 'blog-que-es-aeo-diferencias-seo.html' },
+    { title: 'Optimización On-Page: Contenido Atractivo y Bien Posicionado', tag: 'Marketing Digital', href: 'blog-optimizacion-on-page-seo.html' },
+    { title: 'Desarrollo Web basado en Arquitectura de Conversión', tag: 'Desarrollo Web', href: 'blog-desarrollo-web-arquitectura-conversion.html' },
+    { title: 'SEO Técnico: La Base Sólida de tu Sitio Web', tag: 'Desarrollo Web', href: 'blog-seo-tecnico-base-solida.html' },
+    { title: 'Sin SEO tu sitio web no existe: descubre sus beneficios', tag: 'Marketing Digital', href: 'blog-sin-seo-tu-sitio-web-no-existe.html' },
+    { title: '¿Qué es Inbound Marketing y para qué lo necesita?', tag: 'Marketing Digital', href: 'blog-que-es-inbound-marketing.html' },
+    { title: 'Anatomía del QR (Quick Response): Diseño Funcional para tu Marca', tag: 'Diseño Gráfico', href: 'blog-anatomia-del-qr.html' },
+    { title: 'La Inteligencia Artificial (IA) en la Web', tag: 'Inteligencia Artificial', href: 'blog-inteligencia-artificial-en-la-web.html' },
+    { title: '7 Tendencias de Diseño Visual e Interactivo para Sitios Web', tag: 'Diseño Gráfico', href: 'blog-tendencias-diseno-sitios-web.html' },
     { title: 'Formulario de Cotización y Contacto', tag: 'Contacto', href: 'index.html#contacto' },
     { title: 'Políticas de Privacidad', tag: 'Legal', href: './privacidad.html' }
   ];
@@ -1250,6 +1265,281 @@ function initFaqAccordion() {
       }
     });
   });
+}
+
+// ==========================================================================
+// 7B. Blog Editorial Dame Clic ("Culinary Culture" Masonry + Filtro 4 Categorías
+//     Oficiales + Progreso de Lectura + Parallax Hero + Compartir Enlace)
+// ==========================================================================
+function initCulinaryBlog() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Parallax sutil en el Hero fotográfico del listado y de cada entrada
+  const heroMedia = document.querySelector('.culinary-hero-media, .culinary-post-hero-img');
+  if (heroMedia && !prefersReducedMotion) {
+    let parallaxTicking = false;
+    const updateHeroParallax = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (y < 900) {
+        heroMedia.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+      }
+      parallaxTicking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!parallaxTicking) {
+        window.requestAnimationFrame(updateHeroParallax);
+        parallaxTicking = true;
+      }
+    }, { passive: true });
+    updateHeroParallax();
+  }
+
+  // 2. Barra superior de progreso de lectura (Entradas individuales)
+  const progressBar = document.getElementById('reading-progress-bar');
+  const articleContent = document.getElementById('article-content');
+  if (progressBar && articleContent) {
+    let progressTicking = false;
+    const updateReadingProgress = () => {
+      const rect = articleContent.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const startY = rect.top + scrollY - 120;
+      const totalScrollable = Math.max(1, articleContent.offsetHeight - vh * 0.55);
+      const pct = Math.max(0, Math.min(100, ((scrollY - startY) / totalScrollable) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+      progressTicking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!progressTicking) {
+        window.requestAnimationFrame(updateReadingProgress);
+        progressTicking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateReadingProgress, { passive: true });
+    updateReadingProgress();
+  }
+
+  // 3. Botones de compartir entrada y copiar enlace
+  const shareBtns = document.querySelectorAll('[data-share-network]');
+  if (shareBtns.length > 0) {
+    shareBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const network = btn.getAttribute('data-share-network');
+        const pageUrl = window.location.href;
+        const pageTitle = document.title || 'Dame Clic Blog';
+
+        if (network === 'copy') {
+          e.preventDefault();
+          const labelEl = btn.querySelector('[data-copy-label]') || btn;
+          const originalText = labelEl.textContent;
+          const done = () => {
+            labelEl.textContent = '¡Enlace copiado!';
+            setTimeout(() => { labelEl.textContent = originalText; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(done).catch(done);
+          } else {
+            done();
+          }
+          return;
+        }
+
+        e.preventDefault();
+        const encUrl = encodeURIComponent(pageUrl);
+        const encTitle = encodeURIComponent(pageTitle);
+        let shareHref = '';
+
+        if (network === 'linkedin') {
+          shareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+        } else if (network === 'facebook') {
+          shareHref = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+        } else if (network === 'twitter') {
+          shareHref = `https://twitter.com/intent/tweet?url=${encUrl}&text=${encTitle}`;
+        } else if (network === 'whatsapp') {
+          shareHref = `https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}`;
+        }
+
+        if (shareHref) {
+          window.open(shareHref, '_blank', 'noopener,noreferrer,width=640,height=560');
+        }
+      });
+    });
+  }
+
+  // 4. Masonry Grid + Filtro de las 4 Categorías Oficiales (Página blog.html)
+  const masonryGrid = document.getElementById('blog-masonry-grid');
+  if (!masonryGrid) return;
+
+  const cols = Array.from(masonryGrid.querySelectorAll('.culinary-masonry-col'));
+  const allCards = Array.from(masonryGrid.querySelectorAll('[data-blog-card]')).sort((a, b) => {
+    return parseInt(a.getAttribute('data-blog-order') || '0', 10) -
+           parseInt(b.getAttribute('data-blog-order') || '0', 10);
+  });
+
+  if (cols.length === 0 || allCards.length === 0) return;
+
+  const filterBtns = Array.from(document.querySelectorAll('[data-blog-filter]'));
+  const searchInput = document.getElementById('blog-search-input');
+  const clearSearchBtn = document.getElementById('blog-search-clear');
+  const resultsCountEl = document.getElementById('blog-results-count');
+  const emptyStateEl = document.getElementById('blog-empty-state');
+  const resetFiltersBtn = document.getElementById('blog-reset-filters');
+  const loadMoreWrap = document.getElementById('blog-load-more-wrap');
+  const loadMoreBtn = document.getElementById('blog-load-more');
+  const activeFilterPill = document.getElementById('blog-active-cat-label');
+
+  const VALID_CATS = new Set(['all', 'design', 'web', 'ai', 'marketing']);
+  const CAT_LABELS = {
+    all: 'Todos los artículos',
+    design: 'Diseño Gráfico (#ff4200)',
+    web: 'Desarrollo Web (#00a2df)',
+    ai: 'Inteligencia Artificial (#bf00d1)',
+    marketing: 'Marketing Digital (#35ca00)'
+  };
+
+  const INITIAL_LIMIT = 9;
+  let activeCategory = 'all';
+  let expandedAll = false;
+
+  // Leer ?categoria= desde la URL si viene enlazado desde una entrada
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlCat = (params.get('categoria') || '').trim().toLowerCase();
+    if (VALID_CATS.has(urlCat)) {
+      activeCategory = urlCat;
+    }
+  } catch (_) {
+    // Ignorar si URLSearchParams falla
+  }
+
+  function getColumnCount() {
+    const w = window.innerWidth || 1280;
+    if (w >= 1024) return Math.min(3, cols.length);
+    if (w >= 768) return Math.min(2, cols.length);
+    return 1;
+  }
+
+  function syncFilterButtonsUI() {
+    filterBtns.forEach(btn => {
+      const isMatch = btn.getAttribute('data-blog-filter') === activeCategory;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+    if (activeFilterPill) {
+      activeFilterPill.textContent = CAT_LABELS[activeCategory] || CAT_LABELS.all;
+    }
+  }
+
+  function renderMasonry() {
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle('hidden', query.length === 0);
+    }
+
+    const matched = allCards.filter(card => {
+      const cat = card.getAttribute('data-brand-color') || '';
+      const catOk = activeCategory === 'all' || cat === activeCategory;
+      if (!catOk) return false;
+      if (!query) return true;
+      const haystack = (card.textContent || '').toLowerCase();
+      return haystack.includes(query);
+    });
+
+    const usePagination = activeCategory === 'all' && !query && !expandedAll;
+    const visibleCards = usePagination ? matched.slice(0, INITIAL_LIMIT) : matched;
+
+    const numCols = getColumnCount();
+    cols.forEach((col, idx) => {
+      col.innerHTML = '';
+      col.classList.toggle('hidden', idx >= numCols);
+    });
+
+    visibleCards.forEach((card, idx) => {
+      card.classList.remove('hidden');
+      const targetCol = cols[idx % numCols] || cols[0];
+      targetCol.appendChild(card);
+    });
+
+    if (emptyStateEl) {
+      emptyStateEl.classList.toggle('hidden', matched.length > 0);
+    }
+    masonryGrid.classList.toggle('hidden', matched.length === 0);
+
+    if (loadMoreWrap) {
+      const remaining = matched.length - visibleCards.length;
+      loadMoreWrap.classList.toggle('hidden', remaining <= 0);
+      if (loadMoreBtn && remaining > 0) {
+        loadMoreBtn.textContent = `Cargar más artículos (+${remaining})`;
+      }
+    }
+
+    if (resultsCountEl) {
+      resultsCountEl.textContent = `Mostrando ${visibleCards.length} de ${matched.length} artículos`;
+    }
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextCat = btn.getAttribute('data-blog-filter') || 'all';
+      activeCategory = VALID_CATS.has(nextCat) ? nextCat : 'all';
+      syncFilterButtonsUI();
+      renderMasonry();
+
+      try {
+        const url = new URL(window.location.href);
+        if (activeCategory === 'all') {
+          url.searchParams.delete('categoria');
+        } else {
+          url.searchParams.set('categoria', activeCategory);
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (_) {
+        // Sin cambios de historial en file://
+      }
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      renderMasonry();
+    });
+  }
+
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      renderMasonry();
+      searchInput.focus();
+    });
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      syncFilterButtonsUI();
+      renderMasonry();
+    });
+  }
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      expandedAll = true;
+      renderMasonry();
+    });
+  }
+
+  let lastColCount = getColumnCount();
+  window.addEventListener('resize', () => {
+    const nextCols = getColumnCount();
+    if (nextCols !== lastColCount) {
+      lastColCount = nextCols;
+      renderMasonry();
+    }
+  }, { passive: true });
+
+  syncFilterButtonsUI();
+  renderMasonry();
 }
 
 // ==========================================================================

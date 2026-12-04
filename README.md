@@ -13,12 +13,14 @@ Propuesta de rediseño web estático de alto impacto para **Dame Clic** (*Su Ví
 | `nosotros.html` | Página *Quiénes Somos*: Hero bicolor con mockup iMac transparente y efecto parallax, métricas (*Resultados Tangibles*), Misión/Visión/Valores, 5 Pilares (*Razones para Confiar*) y ubicación con Sello PYME. |
 | `about.html` | Versión en inglés de *Nosotros*. |
 | `faqs.html` | Página de Preguntas Frecuentes (*FAQs*) con contenido oficial de `dameclic.com/faqs`, buscador instantáneo, filtros por tema, índice lateral sticky, acordeones con gradiente animado, 4 pilares de especialidad y Schema `FAQPage`. |
+| `blog.html` | Página principal del Blog Editorial inspirada en *Culinary Culture* (Lovable): Hero fotográfico con degradado a blanco y parallax, filtro interactivo de las 4 categorías oficiales con sus colores de marca, buscador en vivo, Masonry Grid de 3 columnas con 16 entradas reales, carga progresiva y formulario de suscripción (`data-form-id="newsletter-blog"`). |
+| `blog-*.html` (16 entradas) | Páginas individuales de las 16 entradas reales del blog de Dame Clic: barra superior fija de progreso de lectura en el color de categoría, Hero fotográfico con degradado a blanco, letra capital (*Drop Cap*), tablas comparativas, botones para compartir/copiar enlace, ficha de autor (*Anthony Trigueros*), bloque *Continuar Leyendo* y Schema `BlogPosting`. |
 | `privacidad.html` / `politicas-de-privacidad.html` | Políticas de privacidad conforme a la Ley N.º 8968 de Costa Rica, GDPR y CCPA. |
 | `404.html` | Página personalizada de error 404. |
 | `robots.txt` · `sitemap.xml` · `site.webmanifest` | Archivos raíz para SEO técnico y PWA manifest. |
-| `assets/css/styles.css` | Hoja de estilos personalizada (gradientes animados, bandas intercaladas, paleta por categoría, parallax, acordeones FAQs, banner de cookies opaco). |
-| `assets/js/main.js` | Interactividad UI pura (Hero Slider, Mega Menú, Buscador global, traductor ES/EN, filtro de servicios con alternancia dinámica, parallax del Hero en Nosotros, acordeón + buscador de FAQs, formulario interactivo y gestor de cookies). |
-| `assets/images/` | Imágenes optimizadas, logotipos corporativos, Sello PYME, portafolio, blog y mockups transparentes `.png`. |
+| `assets/css/styles.css` | Hoja de estilos personalizada (gradientes animados, bandas intercaladas, paleta por categoría, parallax, acordeones FAQs, sistema editorial Masonry del Blog *Culinary Culture*, banner de cookies opaco). |
+| `assets/js/main.js` | Interactividad UI pura (Hero Slider, Mega Menú, Buscador global, traductor ES/EN, filtro de servicios con alternancia dinámica, parallax del Hero en Nosotros, acordeón + buscador de FAQs, controlador Masonry + filtro de 4 categorías + progreso de lectura del Blog, formulario interactivo y gestor de cookies). |
+| `assets/images/` | Imágenes optimizadas, logotipos corporativos, Sello PYME, portafolio, fotografías editoriales del blog (`blog-*.jpg`) y mockups transparentes `.png`. |
 
 ---
 
@@ -26,23 +28,37 @@ Propuesta de rediseño web estático de alto impacto para **Dame Clic** (*Su Ví
 
 | Categoría | Color | Hexadecimal | Aplicación principal |
 |---|---|---|---|
-| **Diseño Gráfico** | Naranja | `#ff4200` | Servicio 08 (*Diseño Gráfico*), branding, CTAs en hover y acentos visuales. |
-| **Desarrollo Web** | Cyan | `#00a2df` | Servicios 02 (*Tienda en Línea*), 03 (*Páginas Web*), 09 (*Hospedaje Web*), dominios y arquitectura web. |
-| **Inteligencia Artificial** | Violeta | `#bf00d1` | Servicio 05 (*SEO y GEO / Motores IA*), artículos de IA, pilar de innovación y gradientes hover. |
-| **Marketing Digital** | Verde | `#35ca00` | Servicios 01 (*Marketing Digital*), 04 (*Google Ads*), 06 (*Redes Sociales*), 07 (*Analítica*) y estrategias de tráfico. |
+| **Diseño Gráfico** | Naranja | `#ff4200` | Servicio 08 (*Diseño Gráfico*), filtro y badges de Diseño Gráfico en el Blog (3 entradas), branding y acentos visuales. |
+| **Desarrollo Web** | Cyan | `#00a2df` | Servicios 02 (*Tienda en Línea*), 03 (*Páginas Web*), 09 (*Hospedaje Web*), filtro y badges de Desarrollo Web en el Blog (3 entradas). |
+| **Inteligencia Artificial** | Violeta | `#bf00d1` | Servicio 05 (*SEO y GEO / Motores IA*), filtro y badges de IA en el Blog (6 entradas), pilar de innovación y gradientes hover. |
+| **Marketing Digital** | Verde | `#35ca00` | Servicios 01 (*Marketing Digital*), 04 (*Google Ads*), 06 (*Redes Sociales*), 07 (*Analítica*), filtro y badges de Marketing Digital en el Blog (4 entradas). |
 | **Base Corporativa** | Azul Oscuro / Blanco | `#12162a` / `#ffffff` | Fondos principales, navegación, footer y contraste editorial. |
 
 ---
 
 ## Cumplimiento Técnico (SEO, Legal y Contratos)
 
-- **SEO & Datos Estructurados:** Meta tags completos por página, Open Graph, Twitter Cards y bloques JSON-LD (`Organization`, `ProfessionalService`, `WebSite`, `AboutPage`, `FAQPage`, `BreadcrumbList`).
+- **SEO & Datos Estructurados:** Meta tags completos por página, Open Graph, Twitter Cards y bloques JSON-LD (`Organization`, `ProfessionalService`, `WebSite`, `AboutPage`, `FAQPage`, `Blog`, `CollectionPage`, `BlogPosting`, `BreadcrumbList`).
 - **Privacidad y Cookies:** Banner de consentimiento 100% sólido opaco (`#ffffff`), persistencia en `localStorage` (`dameclic_cookie_consent`), disparo de `CustomEvent('cookieConsentUpdated')` y control permanente para reabrir preferencias.
 - **Formularios Estáticos:** `method="POST"`, `action="/api/v1/submit-form"`, `data-form-id`, campo Honeypot `_gotcha`, casilla obligatoria `privacy_consent` y nombres semánticos de campos.
 
 ---
 
 ## Registro de Cambios (Changelog)
+
+### 2026-12-04
+- **Nueva Página de Blog Editorial (`blog.html`) + 16 Entradas Individuales (`blog-*.html`) en rama `dev`:**
+  - Creado el ecosistema completo del Blog inspirado en la referencia editorial *Culinary Culture* (`lovable.dev/templates/websites/blog/culinary-culture`) adaptado a la identidad visual de Dame Clic y tipografía display condensada `Bebas Neue` + `Manrope` + `DM Sans`.
+  - **Filtro interactivo de 4 categorías con colores oficiales de marca:**
+    - **Diseño Gráfico:** Naranja `#ff4200` (3 entradas: *Psicología del Color*, *Anatomía del QR*, *7 Tendencias de Diseño Visual e Interactivo*).
+    - **Desarrollo Web:** Cyan `#00a2df` (3 entradas: *Sitio Web Obsoleto*, *Desarrollo Web basado en Arquitectura de Conversión*, *SEO Técnico*).
+    - **Inteligencia Artificial:** Violeta `#bf00d1` (6 entradas: *Google Ads Power Pack 2026*, *La Nueva Era de Google Ads*, *AEO y VSO*, *La Revolución Silenciosa de Google Ads*, *¿Qué es AEO? vs SEO*, *La IA en la Web*).
+    - **Marketing Digital:** Verde `#35ca00` (4 entradas: *Redes Sociales en Costa Rica*, *Optimización On-Page*, *Sin SEO tu Sitio Web No Existe*, *¿Qué es Inbound Marketing?*).
+  - **Diseño de listado (`blog.html`):** Hero fotográfico con parallax y degradado inferior hacia blanco puro, buscador instantáneo, soporte de URL `?categoria=`, Masonry Grid de 3 columnas con redistribución dinámica responsiva en [`initCulinaryBlog`](assets/js/main.js), botón *Cargar más artículos* y bloque de suscripción al boletín (`data-form-id="newsletter-blog"`).
+  - **Diseño de entradas individuales (`blog-*.html`):** Barra fija superior de progreso de lectura en el color oficial de su categoría, Hero fotográfico con degradado a blanco, letra capital editorial (`.culinary-dropcap`), tablas comparativas responsivas, botones para compartir en redes / copiar enlace, tarjeta de autor (*Anthony Trigueros*) y sección *Continuar Leyendo* de 3 columnas.
+  - **Integración transversal y SEO:** Enlazado `blog.html` en el menú principal de todas las páginas (`index.html`, `en.html`, `nosotros.html`, `about.html`, `faqs.html`, `privacidad.html`, `politicas-de-privacidad.html`), actualizadas las 4 tarjetas destacadas del Home hacia sus entradas locales, ampliado el buscador global en `assets/js/main.js` y añadidos los 17 nuevos destinos en `sitemap.xml`.
+- **Rama de Desarrollo (`dev`):**
+  - Creada y publicada la rama `dev` en GitHub (`origin/dev`) para el flujo de trabajo continuo.
 
 ### 2026-12-03
 - **Documentación (`README.md` y `GEMINI.md`):**

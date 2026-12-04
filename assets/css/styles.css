@@ -8,7 +8,7 @@
    4. Avalaunch Media (https://avalaunchmedia.com/) — Carrusel animado doble de marcas (gris a color en hover)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root,
 html.light {
@@ -46,6 +46,35 @@ body {
   /* Transición suave de color entre bloque y bloque al hacer scroll (Crafted NY) */
   transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
               color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Skip-link accesible WCAG AA: oculto fuera de pantalla salvo al recibir foco por teclado */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  z-index: 100;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.75rem;
+  background-color: #ff4200;
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(18, 22, 42, 0.25);
 }
 
 /* Tipografía de lectura base para párrafos de texto (16px a 18px) */
@@ -2339,6 +2368,537 @@ body.curtain-active .navbar-reveal {
   box-shadow: 0 10px 20px -6px rgba(var(--cat-rgb), 0.45);
 }
 
+/* ==========================================================================
+   13. BLOG EDITORIAL DAME CLIC — INSPIRACIÓN "CULINARY CULTURE" (LOVABLE)
+       + PALETA OFICIAL DE 4 CATEGORÍAS:
+         - Diseño Gráfico:          Naranja #ff4200
+         - Desarrollo Web:          Cyan    #00a2df
+         - Inteligencia Artificial: Violeta #bf00d1
+         - Marketing Digital:       Verde   #35ca00
+   ========================================================================== */
 
+/* Tipografía Display Condensada estilo Editorial ("The Culinary Chronicle") */
+.font-editorial-display {
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  letter-spacing: 0.015em;
+  line-height: 0.96;
+}
 
+/* Barra superior fija de progreso de lectura (Entradas individuales) */
+.reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(18, 22, 42, 0.08);
+  z-index: 60;
+  pointer-events: none;
+}
 
+.reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--post-cat-color, #00a2df);
+  transition: width 0.08s linear;
+}
+
+/* Hero Cinemático con Fotografía y Degradado Inferior a Blanco Puro */
+.culinary-hero {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  height: clamp(480px, 64vh, 660px);
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.culinary-hero-media {
+  position: absolute;
+  inset: -8% 0 0 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 35%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Degradado inferior hacia #ffffff idéntico a Culinary Culture */
+.culinary-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 22, 42, 0.24) 0%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0.86) 78%,
+    #ffffff 98%
+  );
+  pointer-events: none;
+}
+
+.culinary-hero-title {
+  position: relative;
+  z-index: 5;
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  font-size: clamp(3.5rem, 9.2vw, 8.25rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #12162a;
+  text-align: center;
+  padding: 0 1.25rem 1.25rem;
+  margin: 0 auto;
+  max-width: 1380px;
+}
+
+/* Encabezado de sección "LATEST" / "ARTÍCULOS DESTACADOS" con subrayado corto */
+.culinary-section-kicker {
+  display: inline-block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #12162a;
+  padding-bottom: 0.55rem;
+  position: relative;
+}
+
+.culinary-section-kicker::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.5rem;
+  height: 2px;
+  background-color: #12162a;
+}
+
+/* Botones de Filtro de las 4 Categorías Oficiales Dame Clic */
+.blog-cat-filter-btn {
+  --filter-color: #12162a;
+  --filter-rgb: 18, 22, 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid #e2e6f0;
+  background-color: #f8fafc;
+  color: #12162a;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blog-cat-filter-btn[data-blog-filter="design"]    { --filter-color: #ff4200; --filter-rgb: 255, 66, 0; }
+.blog-cat-filter-btn[data-blog-filter="web"]       { --filter-color: #00a2df; --filter-rgb: 0, 162, 223; }
+.blog-cat-filter-btn[data-blog-filter="ai"]        { --filter-color: #bf00d1; --filter-rgb: 191, 0, 209; }
+.blog-cat-filter-btn[data-blog-filter="marketing"] { --filter-color: #35ca00; --filter-rgb: 53, 202, 0; }
+
+.blog-cat-filter-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background-color: var(--filter-color);
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.blog-cat-filter-btn:hover {
+  border-color: var(--filter-color);
+  background-color: rgba(var(--filter-rgb), 0.08);
+  transform: translateY(-2px);
+}
+
+.blog-cat-filter-btn.is-active {
+  background-color: var(--filter-color);
+  border-color: var(--filter-color);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(var(--filter-rgb), 0.42);
+}
+
+/* Contraste WCAG AA sobre botón activo verde #35ca00 */
+.blog-cat-filter-btn[data-blog-filter="marketing"].is-active {
+  color: #12162a;
+}
+
+.blog-cat-filter-btn.is-active .blog-cat-filter-dot {
+  background-color: currentColor;
+  transform: scale(1.15);
+}
+
+.blog-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(18, 22, 42, 0.07);
+}
+
+.blog-cat-filter-btn.is-active .blog-cat-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.blog-cat-filter-btn[data-blog-filter="marketing"].is-active .blog-cat-count {
+  background: rgba(18, 22, 42, 0.14);
+}
+
+/* Masonry Grid de 3 Columnas estilo Culinary Culture */
+.culinary-masonry-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .culinary-masonry-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .culinary-masonry-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.75rem;
+  }
+}
+
+.culinary-masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Tarjeta Editorial Limpia sin bordes pesados (Estilo exacto Culinary Culture) */
+.culinary-card {
+  --cat-color: #00a2df;
+  --cat-text-on-badge: #ffffff;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+}
+
+.culinary-card[data-brand-color="design"]    { --cat-color: #ff4200; --cat-text-on-badge: #ffffff; }
+.culinary-card[data-brand-color="web"]       { --cat-color: #00a2df; --cat-text-on-badge: #ffffff; }
+.culinary-card[data-brand-color="ai"]        { --cat-color: #bf00d1; --cat-text-on-badge: #ffffff; }
+.culinary-card[data-brand-color="marketing"] { --cat-color: #35ca00; --cat-text-on-badge: #12162a; }
+
+.culinary-card-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  margin-bottom: 1.15rem;
+}
+
+.culinary-card-thumb.aspect-square-editorial { aspect-ratio: 1 / 1; }
+.culinary-card-thumb.aspect-tall-editorial   { aspect-ratio: 3 / 4; }
+.culinary-card-thumb.aspect-wide-editorial   { aspect-ratio: 4 / 3; }
+
+.culinary-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.culinary-card:hover .culinary-card-thumb img {
+  transform: scale(1.045);
+}
+
+/* Etiqueta rectangular sólida en color oficial de categoría */
+.culinary-cat-tag {
+  display: inline-block;
+  padding: 0.32rem 0.78rem;
+  background-color: var(--cat-color);
+  color: var(--cat-text-on-badge);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.culinary-card-title {
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  font-size: clamp(1.6rem, 2.15vw, 2.05rem);
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #12162a;
+  margin: 0 0 0.55rem;
+  transition: color 0.25s ease;
+}
+
+.culinary-card:hover .culinary-card-title {
+  color: var(--cat-color);
+}
+
+.culinary-card[data-brand-color="marketing"]:hover .culinary-card-title {
+  color: #269900;
+}
+
+.culinary-card-excerpt {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #465068;
+  margin: 0 0 0.65rem;
+}
+
+.culinary-card-meta {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c8698;
+}
+
+/* ==========================================================================
+   DISEÑO DE ENTRADA INDIVIDUAL DE BLOG (ESTILO CULINARY CULTURE ARTICLE)
+   ========================================================================== */
+.culinary-post-hero {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  height: clamp(500px, 68vh, 700px);
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.culinary-post-hero-img {
+  position: absolute;
+  inset: -6% 0 0 0;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  object-position: center 30%;
+  will-change: transform;
+}
+
+.culinary-post-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 22, 42, 0.32) 0%,
+    rgba(255, 255, 255, 0.25) 40%,
+    rgba(255, 255, 255, 0.92) 76%,
+    #ffffff 99%
+  );
+  pointer-events: none;
+}
+
+.culinary-post-header {
+  position: relative;
+  z-index: 5;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2.25rem;
+  text-align: center;
+}
+
+.culinary-post-title {
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  font-size: clamp(2.5rem, 5.4vw, 4.65rem);
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #12162a;
+  margin: 0.5rem 0 1rem;
+}
+
+.culinary-post-byline {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+/* Cuerpo de Lectura Editorial (Columna limpia centrada + Letra Capital) */
+.culinary-article-body {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  color: #2b334a;
+  font-size: 1.08rem;
+  line-height: 1.82;
+}
+
+.culinary-article-body p {
+  margin: 0 0 1.55rem;
+  font-size: 1.08rem;
+  line-height: 1.82;
+  color: #2b334a;
+}
+
+/* Letra Capital (Drop Cap) idéntica a Culinary Culture */
+.culinary-dropcap::first-letter {
+  float: left;
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  font-size: 4.6rem;
+  line-height: 0.82;
+  padding-right: 0.7rem;
+  padding-top: 0.2rem;
+  color: #12162a;
+  font-weight: 700;
+}
+
+.culinary-article-body h2 {
+  font-family: 'Bebas Neue', 'Manrope', sans-serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #12162a;
+  margin: 2.75rem 0 1rem;
+}
+
+.culinary-article-body h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #12162a;
+  margin: 1.85rem 0 0.65rem;
+}
+
+.culinary-article-body ul,
+.culinary-article-body ol {
+  margin: 0 0 1.75rem;
+  padding-left: 1.35rem;
+}
+
+.culinary-article-body li {
+  margin-bottom: 0.7rem;
+  line-height: 1.75;
+}
+
+.culinary-article-body li::marker {
+  color: var(--post-cat-text, #00a2df);
+  font-weight: 800;
+}
+
+.culinary-callout {
+  border-left: 4px solid var(--post-cat-color, #00a2df);
+  background-color: #f8fafc;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 0.875rem 0.875rem 0;
+  margin: 2rem 0;
+}
+
+.culinary-callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tablas Editoriales Responsivas dentro de las entradas */
+.culinary-table-wrap {
+  margin: 2rem 0;
+  overflow-x: auto;
+  border: 1px solid #e2e6f0;
+  border-radius: 0.875rem;
+}
+
+.culinary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.culinary-table thead th {
+  background-color: #12162a;
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.9rem 1rem;
+}
+
+.culinary-table tbody td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #e2e6f0;
+  color: #2b334a;
+  vertical-align: top;
+}
+
+.culinary-table tbody tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+
+.culinary-article-body a {
+  color: var(--post-cat-text, #00a2df);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.culinary-article-body a:hover {
+  opacity: 0.8;
+}
+
+.culinary-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e6f0;
+  background-color: #f8fafc;
+  color: #12162a;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.22s ease;
+}
+
+.culinary-share-btn:hover {
+  background-color: var(--post-cat-color, #12162a);
+  border-color: var(--post-cat-color, #12162a);
+  color: var(--post-cat-on-badge, #ffffff);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .culinary-hero-media,
+  .culinary-post-hero-img {
+    transform: none !important;
+  }
+}
